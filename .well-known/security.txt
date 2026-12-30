@@ -1,0 +1,6 @@
+Contact: https://github.com/mizazhaider-ceh/The-PenTrix-OS/security
+Contact: https://github.com/mizazhaider-ceh/The-PenTrix-OS/issues
+Expires: 2027-12-29T23:00:00.000Z
+Preferred-Languages: en
+Canonical: https://mizazhaider-ceh.github.io/the-pentrix-os-web/.well-known/security.txt
+Policy: https://mizazhaider-ceh.github.io/the-pentrix-os-web/security/

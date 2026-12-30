@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#21356b"/><stop offset="1" stop-color="#4b2f86"/></linearGradient><linearGradient id="h" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#b79bff"/><stop offset="1" stop-color="#7d5be0"/></linearGradient><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7d3b5"/><stop offset="1" stop-color="#eabd98"/></linearGradient></defs>
+<rect width="400" height="400" fill="url(#b)"/><g fill="#fff" opacity=".85"><circle cx="58" cy="86" r="3"/><circle cx="338" cy="66" r="4"/><circle cx="352" cy="168" r="2.5"/><circle cx="40" cy="196" r="2.5"/><circle cx="300" cy="34" r="2"/></g>
+<g stroke="#fff" stroke-width="22" stroke-linejoin="round" fill="#fff"><path d="M38 412C42 340 74 304 116 286 104 262 96 226 96 186 96 116 138 68 202 68s104 48 104 118c0 40-8 76-20 100 42 18 74 54 78 126z"/></g>
+<path d="M38 412C42 340 74 304 126 284h150c52 20 84 56 88 128z" fill="#1b2547"/>
+<path d="M202 68c-64 0-106 48-106 118 0 44 10 84 26 108 26 40 134 42 160 0 14-24 24-64 24-108 0-70-40-118-104-118z" fill="url(#h)"/>
+<path d="M202 122c-38 0-60 28-60 66 0 44 28 78 60 78s58-34 58-78c0-38-20-66-58-66z" fill="url(#s)"/>
+<path d="M142 188c0-38 22-66 60-66s58 28 58 66c-8-30-28-44-58-44s-52 14-60 44z" fill="#5a3cb4"/>
+<path d="M118 232c16 44 52 66 90 66 36 0 66-20 82-58 22 34 14 84-38 102-54 18-118 4-140-38-10-20-8-50 6-72z" fill="#a585f5"/>
+<path d="M122 262c20 38 60 56 98 52M116 292c24 32 66 46 110 36M250 334c18 14 26 34 28 66M150 98c-22 18-34 48-34 84" fill="none" stroke="#6b4bcc" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+<g fill="none" stroke="#3b2430" stroke-width="5" stroke-linecap="round"><path d="M163 196c6 8 18 8 24 0M215 196c6 8 18 8 24 0"/><path d="M188 234c8 9 20 9 28 0" stroke="#b4574f"/><path d="M160 177c8-7 18-8 26-4M216 173c8-4 18-3 26 4" stroke-width="4"/></g>
+<g fill="#ef9a86" opacity=".55"><ellipse cx="162" cy="218" rx="11" ry="7"/><ellipse cx="240" cy="218" rx="11" ry="7"/></g>
+<path d="M262 306l5 11 12 1.500-9 8 2.500 12-10.500-6-10.500 6 2.500-12-9-8 12-1.500z" fill="#5cc3ff" stroke="#fff" stroke-width="2.500"/></svg>

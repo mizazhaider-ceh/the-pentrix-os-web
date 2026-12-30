@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The PenTrix OS: learn Linux and pentesting in one system</title>
+<meta name="description" content="A Debian-based Linux in the making. Learn Linux in 24 chapters with 559 challenges, practise web hacking on safe labs, and test with permission.">
+<link rel="canonical" href="https://mizazhaider-ceh.github.io/the-pentrix-os-web/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Muhammad Izaz Haider">
+<meta name="theme-color" content="#050a12">
+<meta property="og:type" content="website"><meta property="og:site_name" content="The PenTrix OS"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="The PenTrix OS: learn Linux and pentesting in one system"><meta property="og:description" content="A Debian-based Linux in the making. Learn Linux in 24 chapters with 559 challenges, practise web hacking on safe labs, and test with permission."><meta property="og:url" content="https://mizazhaider-ceh.github.io/the-pentrix-os-web/">
+<meta property="og:image" content="https://mizazhaider-ceh.github.io/the-pentrix-os-web/img/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The PenTrix eagle over a bay between a blue and a red mountain">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The PenTrix OS: learn Linux and pentesting in one system"><meta name="twitter:description" content="A Debian-based Linux in the making. Learn Linux in 24 chapters with 559 challenges, practise web hacking on safe labs, and test with permission."><meta name="twitter:image" content="https://mizazhaider-ceh.github.io/the-pentrix-os-web/img/preview.jpg">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="font/saira.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mizazhaider-ceh.github.io/the-pentrix-os-web/#website","url":"https://mizazhaider-ceh.github.io/the-pentrix-os-web/","name":"The PenTrix OS","alternateName":["PenTrix","PenTrix OS"],"inLanguage":"en","publisher":{"@id":"https://mizazhaider-ceh.github.io/the-pentrix-os-web/#mihx01"}},{"@type":"Person","@id":"https://mizazhaider-ceh.github.io/the-pentrix-os-web/#mihx01","name":"Muhammad Izaz Haider","alternateName":"MIHx01","url":"https://mizazhaider-ceh.dev/","sameAs":["https://github.com/mizazhaider-ceh","https://mizazhaider-ceh.dev/"],"knowsAbout":["Penetration testing","Bug bounty hunting","Linux"]},{"@type":"SoftwareApplication","@id":"https://mizazhaider-ceh.github.io/the-pentrix-os-web/#system","name":"The PenTrix OS","url":"https://mizazhaider-ceh.github.io/the-pentrix-os-web/","description":"A Debian-based Linux in the making. Learn Linux in 24 chapters with 559 challenges, practise web hacking on safe labs, and test with permission.","applicationCategory":"OperatingSystem","applicationSubCategory":"Linux distribution","operatingSystem":"Linux (based on Debian 13)","creativeWorkStatus":"In development","image":"https://mizazhaider-ceh.github.io/the-pentrix-os-web/img/preview.jpg","author":{"@id":"https://mizazhaider-ceh.github.io/the-pentrix-os-web/#mihx01"},"isAccessibleForFree":true,"sameAs":["https://github.com/mizazhaider-ceh/The-PenTrix-OS"]},{"@type":"FAQPage","@id":"https://mizazhaider-ceh.github.io/the-pentrix-os-web/#questions","mainEntity":[{"@type":"Question","name":"Can I download it?","acceptedAnswer":{"@type":"Answer","text":"Not yet. PenTrix is still in testing. The first public release will be announced on GitHub, so follow the project there."}},{"@type":"Question","name":"I have never used Linux. Is this for me?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Academy begins with the very first command and explains every word before it uses it. Try the first lesson in the model above: switch it on and open PenTrix Academy."}},{"@type":"Question","name":"Is hacking legal?","acceptedAnswer":{"@type":"Answer","text":"Testing your own computer and labs that were made for it is fine. Testing systems of other people is only allowed when they gave you permission, best in writing. That is why PenTrix asks for the permission first and stops a tool when the target is not in your scope."}},{"@type":"Question","name":"Is it another Kali?","acceptedAnswer":{"@type":"Answer","text":"No. PenTrix stands on Debian 13, the stable version, and mixes in no packages from Kali. Its main idea is learning: two academies, a real terminal next to every lesson, and targets you may break."}},{"@type":"Question","name":"What computer do I need?","acceptedAnswer":{"@type":"Answer","text":"A normal 64-bit PC. All tests so far ran in VMware with 2 processor cores and 4 GB of memory. On real computers it is not tested yet."}},{"@type":"Question","name":"Does it keep my files?","acceptedAnswer":{"@type":"Answer","text":"Not by itself today. PenTrix runs from the ISO, so after a restart everything is new. You can save your Academy progress to a file on another disk. An installer is planned."}},{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"Nothing. The programs of PenTrix are free software under the GNU GPL, and the lessons are shared under CC BY 4.0. The eagle and the name belong to MIHx01."}}]}]}</script>
+<style>
+/* Two worlds: a blue mountain for Linux, a red one for pentesting. Their lights meet over the water, and then the sun comes up. */
+@font-face{font-family:Saira;src:url(font/saira.woff2) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
+@font-face{font-family:Inter;src:url(font/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(font/jetbrains.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{--night:#050a12;--ink:#0b111b;--panel:#0b1119;--line:#22344a;--snow:#f5f7fb;--soft:#b3c1d0;--blue:#00a8ff;--good:#3fe08f;--deep:#0067ad;--grey:#4a5968;--rule:#d5dee8;--red:#ff4d5a;--rink:#12070b;--rpanel:#1a0b11;--rline:#4d2431;--rsoft:#dcc3c9;--gut:max(5vw,18px);--e:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-padding-top:64px}html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:clip}
+body{color-scheme:dark;background:var(--night);color:var(--snow);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Saira,"Arial Black",sans-serif;font-stretch:125%;font-weight:650;line-height:1.08;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(29px,3.7vw,52px)}h3{font-size:clamp(20px,1.7vw,24px)}
+p{max-width:58ch;text-wrap:pretty}a{color:inherit}img,svg,canvas{display:block;max-width:100%}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+:focus-visible{outline:3px solid #7dd3ff;outline-offset:3px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:7px;font:600 16px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s}
+.go{background:var(--blue);color:#000}.go:hover{background:#4cc3ff}
+.hot{background:var(--red);color:#000}.hot:hover{background:#ff7a84}
+.ghost{border-color:#5f7690;color:var(--snow);background:#050a1266}.ghost:hover{border-color:var(--snow)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wrap{padding-inline:var(--gut);max-width:1480px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;height:64px;display:flex;align-items:center;gap:30px;padding-inline:var(--gut);transition:background .3s,color .3s}
+nav .logo{width:172px;flex:none}nav .logo img{width:100%}nav .logo .l{display:none}
+nav a.t{text-decoration:none;font-size:15.5px;font-weight:500;color:inherit;opacity:.86}nav a.t:hover{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--blue);text-decoration-thickness:2px}
+nav .sp{flex:1}nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+nav.solid{background:#050a12eb}nav.day{color:var(--ink);background:#fffffff0}nav.day .d{display:none}nav.day .logo .l{display:block}nav.day .btn{background:var(--deep);color:#fff}
+#alt{position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--blue) 34%,var(--red) 52%,var(--red) 62%,#b9a2ff 70%,var(--blue) 80%);clip-path:inset(0 100% 0 0)}
+#nb{display:none;min-height:42px;padding:0 16px;border-radius:7px;border:1px solid #5f7690;background:none;color:inherit;font:600 15px Inter,sans-serif;cursor:pointer}
+.skip{position:fixed;left:12px;top:-80px;z-index:40;background:#fff;color:#0b111b;padding:12px 18px;border-radius:7px;font-weight:600}.skip:focus{top:12px}
+@media(max-width:1080px){nav{gap:12px}nav .logo{width:148px}#nb{display:block}#nl{position:absolute;inset:64px 0 auto;display:none;background:#050a12f7;color:var(--snow);padding:8px var(--gut) 20px;border-bottom:1px solid var(--line)}#nl.on{display:grid}#nl a.t{padding:14px 0;font-size:18px;border-bottom:1px solid var(--line);opacity:1}nav:has(#nl.on){background:#050a12f7;color:var(--snow)}}
+@media(min-width:1081px){#nl{display:flex;gap:clamp(18px,2vw,30px)}}
+</style>
+<a class="skip" href="#lesson">Skip the flight</a>
+<nav id="nav" aria-label="Main">
+  <a class="logo" href="#top" aria-label="The PenTrix OS, to the top"><img class="d" src="img/wide-dark.svg" alt=""><img class="l" src="img/wide-light.svg" alt=""></a>
+  <span class="sp"></span>
+  <button type="button" id="nb" aria-expanded="false" aria-controls="nl">Menu</button><div id="nl"><a class="t" href="#lesson">Linux</a><a class="t" href="#hack">Pentesting</a><a class="t" href="#labs">Labs</a><a class="t" href="#start">Switch it on</a><a class="t" href="#builds">Progress</a><a class="t" href="#why">Why</a><a class="t" href="#thanks">Thanks</a></div>
+  <a class="btn go" href="https://github.com/mizazhaider-ceh/The-PenTrix-OS">GitHub</a>
+  <span id="alt"></span>
+</nav>
+
+<style>
+#world,#still{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0}
+#world{opacity:0;transition:opacity 1.1s ease}#world.on{opacity:1}
+#still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}#still img:first-child{opacity:1}
+header,section,main{position:relative;z-index:1}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.mv{will-change:transform,opacity}.off{visibility:hidden}
+#top{height:980vh}
+#hero{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(76px,10.5vh,120px) var(--gut) 0}
+#hero .eagle{position:relative;height:min(33vh,60vw);aspect-ratio:1.018}#hero .eagle img{width:100%;height:100%;transition:opacity .5s}.dw{position:absolute;aspect-ratio:1;max-width:none;pointer-events:none;transition:opacity .5s}#hero .dw{width:128.909%;left:-14.293%;top:-16.336%}
+#hero .txt{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.7vh,18px);margin-top:clamp(12px,2.2vh,24px)}
+#hero h1{font-size:clamp(33px,4.9vw,74px)}
+#hero p{font-size:clamp(17px,1.35vw,20px);color:#d6e2ee;max-width:44ch}
+#hero .row{justify-content:center;margin-top:6px}
+#cue{position:absolute;left:0;right:0;bottom:22px;font-size:15px;font-weight:600;color:#e6f1fb;text-align:center;text-shadow:0 0 4px #03101f,0 1px 12px #03101f}
+#cue svg{margin:6px auto 0;width:22px;height:30px}#cue path{animation:dip 2.6s cubic-bezier(.4,0,.2,1) infinite}@keyframes dip{0%{transform:translateY(-6px);opacity:0}45%{opacity:1}100%{transform:translateY(9px);opacity:0}}
+.beat{position:absolute;top:clamp(92px,17vh,170px);left:var(--gut);width:min(620px,calc(100% - 2*var(--gut)))}
+.beat p{margin-top:14px;font-size:clamp(17px,1.35vw,20px);color:#dbe7f2}
+.beat h2,.beat p{text-shadow:0 1px 14px #04101ecc}
+.beat.r{left:auto;right:var(--gut)}#b2{top:clamp(200px,33vh,330px)}@media(min-width:1100px){.beat.r{right:13vw}}.beat.c{left:0;right:0;margin-inline:auto;text-align:center}.beat.c p{margin-inline:auto}
+#lock{position:absolute;left:3%;right:3%;top:9%;height:64%;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}.lk{position:relative;height:100%;max-height:70vw;aspect-ratio:1.3405}.lk img{width:100%;height:100%}.lk .dw{width:62.23%;left:18.97%;top:-10.38%;transition:none}
+#desk{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(28px,3.6vw,64px);align-items:center;padding:84px var(--gut) 44px}
+#frame{position:relative;aspect-ratio:1654/888;width:100%;max-width:calc((100vh - 190px)*1.8626);justify-self:end;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #7da0c859,0 30px 90px #0009}
+#frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#caps{display:grid}.cap{grid-area:1/1;align-self:center}.cap p{margin-top:16px;color:#c3d0de}
+#src{position:absolute;right:var(--gut);bottom:16px;font-size:14px;color:#a5b6c8}
+@media(max-width:959px){#desk{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;padding-top:86px;gap:26px}#src{left:var(--gut)}#frame{order:-1;max-width:none}.cap{align-self:start}}
+.nw{white-space:nowrap}#desk,#lock,.beat,.mid,.tag,.shade{pointer-events:none}.cap,.beat>*,.mid>*{pointer-events:auto}#desk .off,#lock.off{pointer-events:none}
+.flat #top{height:auto;padding-bottom:64px;background:var(--night)}.flat .pin{position:relative;height:auto;overflow:visible}.flat #top .pin{display:grid;gap:40px}.flat #world,.flat #still,.flat #cue,.flat #lock,.flat #src{display:none}
+.flat #hero{position:relative;min-height:88vh;background:url(img/first.jpg) 50% 100%/cover;padding-bottom:60px}
+.flat .beat{position:relative;inset:auto;margin-inline:var(--gut);text-align:left}.flat #desk{position:relative;padding-block:0;grid-template-columns:minmax(0,1fr)}.flat #frame{aspect-ratio:auto;max-width:1100px;justify-self:start;display:grid;gap:20px;overflow:visible;box-shadow:none}.flat #frame img{position:static;height:auto;border-radius:10px}.flat #caps{gap:28px}.flat .cap{grid-area:auto}
+</style>
+<div id="still" aria-hidden="true"><img src="img/first.jpg" alt=""></div>
+<canvas id="world" aria-hidden="true"></canvas>
+<header id="top">
+  <div class="pin">
+    <div class="mv off" id="lock"><div class="lk"><img id="lki" src="img/logo-dark.svg" alt=""><canvas class="dw" id="lkc" width="420" height="420"></canvas></div></div>
+    <div id="hero">
+      <div class="eagle mv" id="eagle"><img src="img/eagle-dark.svg" alt="The PenTrix eagle"><canvas class="dw" width="420" height="420" aria-hidden="true"></canvas></div>
+      <div class="txt mv" id="htxt">
+        <h1><span class="vh">The PenTrix OS. </span>Learn Linux. Hack with permission.</h1>
+        <p>One Debian-based system with two sides. Learn how Linux works, then learn how things break.</p>
+        <div class="row"><a class="btn go" href="#lesson">Try Linux</a><a class="btn hot" href="#hack">Try a hack</a><button type="button" class="btn ghost" data-app="term">Switch it on</button></div>
+      </div>
+      <div id="cue">Scroll to fly<svg viewBox="0 0 22 30" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l7 7 7-7"/></svg></div>
+    </div>
+    <div class="beat mv off" id="b0"><h2>Blue is Linux</h2><p>The left mountain is the Linux Academy: 24 chapters, from your first command to your own scripts.</p></div>
+    <div class="beat r mv off" id="b1"><h2>Red is pentesting</h2><p>The right mountain is security testing. Find the weak spot, prove it, repair it. Only where you have permission.</p></div>
+    <div class="beat c mv off" id="b2"><h2>They meet in the middle</h2><p>The command you learn on one side is the tool you use on the other. That is why PenTrix is one system.</p></div>
+    <div id="desk">
+      <div id="caps">
+        <div class="cap mv off" id="desktop"><h2>You land on a calm desktop</h2><p>The wallpaper is the bay you just flew into. Debian 13 works underneath, the light Xfce desktop on top. Build 6 uses about 1 GB of memory in VMware.</p></div>
+        <div class="cap mv off" id="c1"><h2>Lesson left, real terminal right</h2><p>Read one idea, type the command next to it, and the Academy checks your work. Every chapter ends with challenges and an exam.</p></div>
+        <div class="cap mv off" id="c2"><h2>Tools that explain themselves</h2><p>Every tool says in plain words what it does. PenTrix’s own <code>ptx-hunt</code> starts a tool only if the target is in your scope and you say yes.</p></div>
+      </div>
+      <div class="mv off" id="frame">
+        <img src="img/desktop.webp" width="1654" height="888" alt="The PenTrix desktop: eagle wallpaper, five icons and a dark panel">
+        <img class="mv" id="s1" src="img/academy.webp" width="1654" height="888" alt="PenTrix Academy: the chapters on the left, a lesson about the fish shell in the middle, the practice terminal on the right">
+        <img class="mv" id="s2" src="img/tools.webp" width="1654" height="888" alt="Security Tools: a list of tools with a short explanation of each one">
+      </div>
+    </div>
+    <p class="mv off" id="src">Real screens from builds 4 and 5, running in VMware</p>
+  </div>
+</header>
+
+<style>
+#lesson{background:var(--ink);padding-block:clamp(72px,10vw,150px)}
+#lesson .head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,54px)}#lesson .head p{color:var(--soft);font-size:18px}
+.lab{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.left{padding:clamp(18px,2.4vw,34px);display:flex;flex-direction:column;gap:20px;border-right:1px solid var(--line)}.left p{color:#d3deea}
+.sign{color:var(--good);font-weight:700}
+#pipe{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,34px);padding-top:4px}
+#pipe .col{height:290px;border:1px solid var(--line);border-radius:9px;background:#070c14;transition:border-color .4s;position:relative}
+#pipe .col.on{border-color:var(--blue)}#pipe .col b{display:block;padding:10px 0 0;text-align:center;font:600 16px "JetBrains Mono",monospace}#pipe .col small{display:block;text-align:center;font-size:13.5px;color:#9db0c3}
+#pipe .col+.col::before{content:"";position:absolute;left:calc(-1*clamp(12px,2vw,34px));top:26px;width:clamp(12px,2vw,34px);height:2px;background:var(--line)}#pipe .col.on+.col.on::before,#pipe .col.on::before{background:var(--blue)}
+.chip{position:absolute;left:0;top:0;height:28px;border-radius:6px;display:grid;place-items:center;font:600 15px "JetBrains Mono",monospace;color:#04101c;background:#7dd0ff;transition:transform .85s var(--e),opacity .4s,background .4s}
+.chip.anna{background:#8fe9bd}.chip.carl{background:#ffd98a}.chip.idle{background:#1b2a3b;color:#9db0c3}
+.task{border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:78px minmax(0,1fr);gap:9px 12px}.task dt{color:#9db0c3;font-weight:600}.task dd{color:var(--snow)}.task code{color:var(--good);font-weight:600;overflow-wrap:anywhere}
+#say{min-height:56px;border-radius:8px;padding:14px 18px;background:#101b29;color:#d3deea}#say.ok{background:#0c2a1c;color:#d8fbe8}#say.no{background:#2c1d0c;color:#ffe7c2}
+.term{display:flex;flex-direction:column;background:#070b11;min-height:520px}
+.term header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 20px;background:#0f1824;font-size:15px;font-weight:600}.term header span{font-weight:400;color:#9db0c3}
+#out{flex:1;height:0;min-height:330px;overflow-y:auto;padding:16px 20px 6px;font:500 15.5px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#e6edf5}
+#out .u{color:var(--good);font-weight:700}#out .p{color:#5cc3ff;font-weight:700}#out .e{color:#ff8d86}
+#f{display:flex;align-items:center;gap:10px;padding:10px 20px 14px;border-top:1px solid #16222f}#f label{color:#5cc3ff;font:700 16px "JetBrains Mono",monospace}
+#cmd{flex:1;background:none;border:0;color:#fff;font:500 16px "JetBrains Mono",monospace;padding:10px 0;outline:0}#f:focus-within{box-shadow:inset 0 2px 0 var(--blue)}
+#cmd::placeholder{color:#7b8ea2}
+.keys{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 18px}.keys button{min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:#101b29;color:#dbe6f1;font:500 14px "JetBrains Mono",monospace;cursor:pointer}.keys button:hover{border-color:var(--blue)}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.left{border-right:0;border-bottom:1px solid var(--line)}.term{min-height:0}#out{height:300px;flex:none}}
+@media(max-width:480px){.chip{font-size:13px}#pipe .col b{font-size:14px}#pipe .col small{font-size:13px;line-height:1.3;padding-inline:4px}.task{grid-template-columns:62px minmax(0,1fr)}}
+</style>
+<section id="lesson">
+  <div class="wrap">
+    <div class="head"><h2>Try one Linux lesson, right here</h2><p>This is how the Academy teaches: one idea, one picture, one clear task. Type in the terminal and watch the names move.</p></div>
+    <div class="lab">
+      <div class="left">
+        <h3>Connect commands with a pipe</h3>
+        <p>The sign <code class="sign">|</code> is a pipe. It takes the output of the command on the left and gives it to the command on the right.</p>
+        <div id="pipe" role="img" aria-label="Six names go through cat, sort and uniq -c. At the end there are 2 anna, 3 bob and 1 carl.">
+          <div class="col"><b>cat</b><small>reads the file</small></div><div class="col"><b>sort</b><small>puts them in order</small></div><div class="col"><b>uniq -c</b><small>counts equal lines</small></div>
+        </div>
+        <dl class="task"><dt>Goal</dt><dd>Count how often every name is in the file names.txt.</dd><dt>Pattern</dt><dd><code>cat file | sort | uniq -c</code></dd><dt>You do</dt><dd>Type the pattern with names.txt in the place of file. Press Enter.</dd></dl>
+        <p id="say" role="status">Start small if you like: <code>cat names.txt</code> shows what is in the file.</p>
+      </div>
+      <div class="term">
+        <header>Terminal<span>a small simulation in your browser</span></header>
+        <div id="out" data-lenis-prevent tabindex="0" aria-label="Terminal output" aria-live="polite"></div>
+        <form id="f"><label for="cmd">$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type here" aria-label="Command"></form>
+        <div class="keys"><button type="button" data-c="cat names.txt">cat names.txt</button><button type="button" data-c="cat names.txt | sort">… | sort</button><button type="button" data-c="cat names.txt | sort | uniq -c">… | uniq -c</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#chapters{height:940vh}#pentest{height:640vh}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,#0a0508eb,#0a0508a6 32%,#0a050800 56%)}#chapters .shade{background:linear-gradient(270deg,#050a12eb,#050a12a6 32%,#050a1200 56%)}
+#climbL,#climbR{position:absolute;inset:0}.climb{position:absolute;left:var(--gut);top:clamp(84px,12vh,130px);bottom:20px;width:min(500px,calc(100% - 2*var(--gut)));display:flex;flex-direction:column;gap:clamp(12px,2.2vh,22px)}#chapters .climb{left:auto;right:var(--gut)}
+.climb>p{color:#d2deea;max-width:44ch;font-size:18px}#pentest .climb>p{color:#ecd9dd}
+.win{--rh:clamp(36px,5vh,46px);position:relative;flex:0 1 auto;height:calc(var(--rh)*8);max-height:46vh;overflow:hidden;-webkit-mask-image:linear-gradient(#0000,#000 26%,#000 74%,#0000);mask-image:linear-gradient(#0000,#000 26%,#000 74%,#0000)}
+.list{list-style:none;padding:0;will-change:transform}
+.list li{height:var(--rh);display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;font-size:clamp(17px,2.2vh,20px);line-height:1.2;color:#b0c2d4;transition:color .3s}.list li b{font:600 1em Saira,sans-serif}
+.list li{cursor:pointer}.list li:hover{color:#fff}.can{min-height:3.2em}.list li.done{color:#dbe7f2}.list li.now{color:#fff;font-weight:650}.list li.now b{color:var(--blue)}
+#pentest .list li{color:#cbb3ba}#pentest .list li.done{color:#f0dfe3}#pentest .list li.now{color:#fff}#pentest .list li.now b{color:var(--red)}
+.tag{position:absolute;left:0;top:0;padding:8px 14px;border-radius:7px;background:#fff;color:#0b111b;font-weight:650;font-size:15.5px;white-space:nowrap;pointer-events:none}
+.mid{position:absolute;left:var(--gut);right:var(--gut);top:clamp(92px,15vh,160px);text-align:center;text-shadow:0 1px 16px #04060ccc}#cross{top:clamp(150px,23vh,230px)}.mid h2{font-size:clamp(30px,3.5vw,56px)}.mid p{margin:14px auto 0;font-size:clamp(17px,1.35vw,20px);color:#e9e6f2;max-width:52ch}
+@media(max-width:860px){.shade,#chapters .shade{background:linear-gradient(180deg,#050a12ee,#050a12b0 42%,#050a1200 64%)}.climb{top:78px}.win{--rh:32px;height:calc(var(--rh)*5)}.list li{font-size:16px}.climb>p{font-size:16.5px}.tag{display:none}}
+.nogl .tag{display:none}
+.flat #chapters,.flat #pentest{height:auto;background:var(--night) url(img/climb.jpg) 40% 100%/cover}.flat #pentest{background-image:url(img/red.jpg)}.flat .mv{will-change:auto}.flat #b2,.flat #cross,.flat #one{top:auto}.flat #climbL,.flat #climbR{position:static}.flat .climb,.flat #chapters .climb{position:relative;inset:auto;padding-block:60px;margin-inline:var(--gut)}.flat #chapters .climb{margin-left:auto}.flat #cross{background:linear-gradient(#050a1200,#050a12e0 45%)}@media(max-width:860px){.flat #chapters .shade,.flat #pentest .shade{background:#050a12c9}}.flat .win{height:auto;max-height:none;-webkit-mask:none;mask:none}.flat .tag,.flat .can{display:none}.flat .mid{position:relative;inset:auto;padding:60px var(--gut)}
+</style>
+<section id="chapters">
+  <div class="pin">
+    <div class="mv" id="climbL"><div class="shade"></div><div class="climb"><h2>24 chapters up the blue mountain</h2><p>195 lessons, 119 commands to master and an exam after every chapter. All of it is already in the test build.</p><div class="win"><ol class="list" id="listL"></ol></div><p class="can" id="canL"></p></div></div>
+    <div class="tag mv off" id="tagL" aria-hidden="true"></div>
+    <div class="mid mv off" id="cross"><h2>Now cross the water</h2><p>Same terminal, same files, same commands. On the red side you ask a different question: how can this break?</p></div>
+  </div>
+</section>
+
+<style>
+#hack{background:var(--rink);padding-block:clamp(72px,10vw,150px)}#hack .head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,54px)}#hack .head p{color:var(--rsoft);font-size:18px}
+#hack .lab{background:var(--rpanel);border-color:var(--rline)}#hack .left{border-color:var(--rline)}#hack .left p{color:#eddde1}
+#steps{list-style:none;padding:0;display:grid;gap:12px;counter-reset:s}#steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;color:#c5aab1}#steps li::before{content:counter(s);grid-row:1/3;width:28px;height:28px;border-radius:50%;border:2px solid #7d4754;display:grid;place-items:center;font:650 14px Saira,sans-serif;color:#eddde1;transition:background .3s,border-color .3s}
+#steps b{color:#fff;font-weight:650}#steps li.on{color:#f3e6e9}#steps li.on::before{border-color:var(--red);box-shadow:0 0 0 3px #ff4d5a40}#steps li.ok::before{content:"✓";background:var(--good);border-color:var(--good);color:#04140c}
+#code{border:1px solid var(--rline);border-radius:9px;background:#0d0508;overflow:hidden}#code pre{padding:14px 16px;font-size:14.5px;line-height:1.75;overflow-x:auto;color:#ecdfe2;font-variant-ligatures:none}#code .new{display:block;margin-inline:-16px;padding-inline:16px;color:#d8fbe8;background:#0f3a26;height:0;overflow:hidden;transition:height .45s var(--e)}#code.fixed .new{height:1.75em}
+#code div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-top:1px solid var(--rline);font-size:15px;color:#d5bcc3}#code .btn{min-height:44px;padding:0 18px;font-size:15px}
+#hsay{min-height:56px;border-radius:8px;padding:14px 18px;background:#2a121a}#hack .left #hsay.ok{background:#0c2a1c;color:#d8fbe8}#hack .left #hsay.no{background:#4a101b;color:#ffe3e6}
+.bro{display:flex;flex-direction:column;background:#0b0507;min-height:560px}
+#addr{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#24121a}#addr div{flex:1;display:flex;align-items:center;min-height:46px;border-radius:23px;background:#0d0508;border:1px solid var(--rline);padding-left:18px;font:500 15px "JetBrains Mono",monospace;color:#cdb3ba}#addr div:focus-within{border-color:var(--red)}#num{width:92px;background:none;border:0;outline:0;color:#fff;font:700 17px "JetBrains Mono",monospace;padding:8px 0}
+#addr button{min-height:46px;padding:0 18px;font-size:15px}
+#view{flex:1;display:grid;place-items:center;padding:clamp(18px,3vw,40px)}
+.inv{position:relative;width:min(400px,100%);background:#fff;color:#14080c;border-radius:4px;padding:26px 28px;color-scheme:light}.inv h4{font:650 25px/1.1 Saira,sans-serif;font-stretch:120%}.inv p{color:#5b474d!important;font-size:15.5px}.inv table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15.5px}.inv td{padding:9px 0;border-top:1px solid #e3d5d9}.inv td+td{text-align:right;font-variant-numeric:tabular-nums}.inv tr:last-child td{font-weight:700;border-top:2px solid #14080c}
+.inv.other{outline:4px solid var(--red)}.inv .st{margin-top:16px;padding:9px 12px;background:#ffe1e4;color:#7d0716!important;font-weight:650;border-radius:4px}
+.shut{text-align:center}.shut b{display:block;font:700 clamp(60px,8vw,96px)/1 Saira,sans-serif;font-stretch:125%;color:#fff}.shut p{margin:12px auto 0;color:var(--rsoft)}
+.bro .keys{padding:0 16px 16px}.bro .keys button{background:#24121a;border-color:var(--rline);color:#f0dfe3}.bro .keys button:hover{border-color:var(--red)}
+#find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px clamp(24px,4vw,64px);margin-top:28px;padding:clamp(22px,3vw,40px);border-radius:12px;background:#fff;color:#14080c;color-scheme:light}#find[hidden]{display:none}#find dl{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px 16px}#find dt{font-weight:650}#find dd{color:#4a383d}
+#own{margin-top:26px;color:var(--rsoft);max-width:78ch}
+@media(max-width:900px){.bro{min-height:0}#find{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){#addr{flex-wrap:wrap}#addr div{padding-left:12px;font-size:13px}#addr button{width:100%;justify-content:center}}
+</style>
+<section id="hack">
+  <div class="wrap">
+    <div class="head"><h2>Now break a shop, right here</h2><p>The red side teaches the same way: one idea, one safe target, one clear task. This shop is not real. It exists only on this page.</p></div>
+    <div class="lab">
+      <div class="left">
+        <h3>Whose invoice is this?</h3>
+        <p>You are logged in as Anna. The shop opens the invoice whose number stands in the address. Does it also check who is asking?</p>
+        <ol id="steps"><li><b>Look</b><span>Your own invoice has number 1041.</span></li><li><b>Prove</b><span>Change the number and open an invoice that is not yours.</span></li><li><b>Repair</b><span>Add the rule that the shop forgot.</span></li><li><b>Test again</b><span>The other invoice must be closed. Yours must still open.</span></li></ol>
+        <div id="code"><pre tabindex="0" aria-label="The code of the shop">invoice = find(number)
+<span class="new">if invoice.owner != user: return 403</span>return show(invoice)</pre><div><span id="cs">The code of the shop</span><button type="button" class="btn hot" id="fix">Add the missing rule</button></div></div>
+        <p id="hsay" role="status">Look at the address of the shop. Which number would you try?</p>
+      </div>
+      <div class="bro">
+        <form id="addr"><div><label for="num">127.0.0.1/invoice/</label><input id="num" inputmode="numeric" maxlength="5" autocomplete="off" value="1041" aria-label="Invoice number in the address"></div><button class="btn hot">Open</button></form>
+        <div id="view" aria-live="polite"></div>
+        <div class="keys"><button type="button" data-n="1040">invoice/1040</button><button type="button" data-n="1041">invoice/1041</button><button type="button" data-n="1042">invoice/1042</button></div>
+      </div>
+    </div>
+    <div id="find" hidden><h3>Your first finding</h3><dl><dt>Problem</dt><dd>Every customer could read every invoice.</dd><dt>Proof</dt><dd id="proof"></dd><dt>Risk</dt><dd>High. Names, orders and prices of all customers were open.</dd><dt>Repair</dt><dd>The shop compares the owner of the invoice with the person who asks. Tested again: closed.</dd></dl></div>
+    <p id="own">This mistake is called broken access control. It stands at number 1 in the <a href="https://owasp.org/www-project-top-ten/">OWASP Top 10</a>. Test it only where you may. </p>
+  </div>
+</section>
+
+<style>
+#hack{padding-bottom:clamp(40px,5vw,70px)}#labs{background:var(--rink);padding-block:clamp(40px,5vw,80px) clamp(80px,11vw,160px)}#labs .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px;margin-bottom:clamp(26px,3.6vw,48px)}#labs .head p{margin-top:14px;color:var(--rsoft);font-size:18px}
+#lgrid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(22px,2.6vw,38px) clamp(14px,1.7vw,24px)}#lgrid li{grid-column:span 2}#lgrid li.big{grid-column:span 3}
+.lp{display:block;width:100%;height:auto;border-radius:7px}#lgrid h3{margin-top:14px;font-size:17px;font-stretch:108%;line-height:1.25}#lgrid .big h3{font-size:21px}#lgrid p{margin-top:6px;font-size:15px;line-height:1.5;color:var(--rsoft)}#lgrid small{display:block;margin-top:6px;font-size:14px;color:#ff9aa2}
+#lnote{margin-top:34px;color:#b99aa2;font-size:15px}
+@media(max-width:1060px){#lgrid li{grid-column:span 4}#lgrid li.big{grid-column:span 6}}@media(max-width:560px){#lgrid li,#lgrid li.big{grid-column:span 6}#lgrid p{display:none}}
+</style>
+<section id="labs">
+  <div class="wrap">
+    <div class="head"><div><h2>Ten targets you may really break</h2><p>They run on your own computer, closed to the network. The four large ones come inside the next build and work without internet. The six others are one click away.</p></div><button type="button" class="btn hot" data-app="labs">Try the Lab Center</button></div>
+    <ol id="lgrid"></ol>
+    <p id="lnote">Each lab belongs to its own project and keeps its own licence. The pictures are drawings, not screenshots.</p>
+  </div>
+</section>
+
+<section id="pentest">
+  <div class="pin">
+    <div class="mv" id="climbR"><div class="shade"></div><div class="climb"><h2>20 chapters up the red mountain</h2><p>The Pentest Academy is planned, and this is its way up. It begins with permission and the law, and it ends with a report that people can use.</p><div class="win"><ol class="list" id="listR"></ol></div><p class="can" id="canR"></p></div></div>
+    <div class="tag mv off" id="tagR" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+#day{height:1080vh}
+#sun{position:absolute;inset:0;display:grid;justify-items:center;align-content:center;gap:clamp(14px,2.6vh,28px);padding:76px var(--gut) 24px;text-align:center}
+#sun .say{display:grid}#sun .say>div{grid-area:1/1}#sun .say p{font-size:clamp(17px,1.35vw,20px);margin:12px auto 0;max-width:76ch}
+#dk{color:#fff}#dk p{color:#e2ecf6}#dk h2,#dk p{text-shadow:0 1px 16px #04101ecc}#lt{color:#07131f}#lt p{color:#1d3144}
+#card{display:grid;border-radius:10px;overflow:hidden;box-shadow:0 24px 70px #0208146b;max-width:100%}#card img{grid-area:1/1;width:auto;height:auto;max-width:100%;max-height:58vh}
+.flat #day{height:auto}.flat #sun{position:relative;padding-block:60px;color:#07131f;background:url(img/day.jpg) 50% 50%/cover}.flat #dk{display:none}.flat #one{background:url(img/one.jpg) 50% 60%/cover;min-height:80vh}
+</style>
+<section id="day">
+  <div class="pin">
+    <div class="mid mv off" id="one"><h2>Two mountains, one system</h2><p>If you know how Linux works, you see why it breaks. If you know how it breaks, you build it better.</p></div>
+    <div id="sun">
+      <div class="say"><div class="mv off" id="dk"><h2>Dark when you work at night</h2><p>One switch changes the whole system: desktop, terminal, lessons and diagrams.</p></div><div class="mv off" id="lt"><h2>Light when the sun is up</h2><p>The fifth build brought both themes. These pictures show their design.</p></div></div>
+      <div class="mv off" id="card"><img src="img/lesson-dark.webp" width="1440" height="900" alt="An Academy lesson in the dark theme"><img class="mv" id="cl" src="img/lesson-light.webp" width="1440" height="900" alt="The same lesson in the light theme"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#start{color:var(--ink);padding-block:clamp(96px,12vh,130px) clamp(90px,16vh,190px)}#start .sh{display:grid;gap:12px;justify-items:center;text-align:center;margin-bottom:clamp(22px,3.4vh,38px)}#start .sh p{font-size:18.5px;color:#1d2b39;max-width:86ch}#start .pc .cm .cq{color:var(--tx)}.flat #start,.nogl #start{background:linear-gradient(#ffffff59,#fff0 40%),url(img/day.jpg) 50% 30%/cover}
+.pc{--bg:#0b111b;--pn:#121b28;--ra:#1a2636;--li:#2a3a4e;--tx:#f5f7fb;--so:#b4c0cd;--ac:#00a8ff;--on:#000;--lk:#5cc3ff;--gd:#2ee88a;--bd:#ff7b76;--co:#070c14;width:min(100%,calc((100vh - 130px)*1.6));min-width:min(100%,640px);margin-inline:auto;border-radius:14px;background:#0a0d12;padding:12px 12px 0;box-shadow:0 50px 90px -26px #07131fb0,0 0 0 1px #ffffff2e;color-scheme:dark}
+.pc.lt{--bg:#f4f7fb;--pn:#fff;--ra:#e9eff6;--li:#c9d5e1;--tx:#14202c;--so:#4a5968;--ac:#0067ad;--on:#fff;--lk:#0067ad;--gd:#0b6a3a;--bd:#b3201a;--co:#f7f9fc;color-scheme:light}
+#scr{position:relative;aspect-ratio:16/9.5;overflow:hidden;border-radius:5px;background:#000;font:14px/1.5 Inter,sans-serif;color:var(--tx);user-select:none;-webkit-user-select:none}.pc p{max-width:62ch}#start .pc p{color:var(--so)}
+.pc .ft{display:flex;align-items:center;gap:14px;min-height:52px;color:#c3cedb;font-size:15px}.pc .ft span{flex:1}.pc .ft button{min-height:44px;border:0;background:none;color:inherit;font:500 15px Inter,sans-serif;cursor:pointer;padding:0 8px}#pwr{width:44px;display:grid;place-items:center}#pwr svg{width:22px}.pc.on #pwr,.pc.boot #pwr{color:#3fe08f}
+#ov,#bcv,#wal,#dsk,#dic,#pan{position:absolute}#ov{inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:#000;color:#c3cedb;font-size:17px}.pc.on #ov,.pc.boot #ov{display:none}
+#pon{width:112px;height:112px;border-radius:50%;border:2px solid #00a8ff;background:#04121f;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s,box-shadow .25s}#pon:hover{background:#062a47;box-shadow:0 0 0 10px #00a8ff26}#pon svg{width:46px}
+#bcv{height:62%;aspect-ratio:1;inset:0;margin:auto;display:none}.pc.boot #bcv{display:block}
+#wal,#dsk,#dic,#pan{opacity:0;visibility:hidden}.pc.on #wal,.pc.on #dsk,.pc.on #dic,.pc.on #pan{opacity:1;visibility:visible;transition:opacity .7s}
+#wal{inset:0;background:#050a12 50% 50%/cover}#pan{inset:0 0 auto;height:34px;display:flex;align-items:center;gap:4px;background:#0b111bf2;border-bottom:1px solid #1fa8ff;padding:0 8px;z-index:9000;color:#f5f7fb}.lt #pan{background:#fffffff2;color:#14202c;border-color:#0067ad}
+#pan button{height:32px;border:0;background:none;color:inherit;font:500 13.5px Inter,sans-serif;cursor:pointer;border-radius:3px}#pan button:hover{background:#1fa8ff30}#mbt{width:38px;padding:5px}#mbt img{height:22px}.lt #mbt .dk,.pc:not(.lt) #mbt .li,.lt .hd .dk,.pc:not(.lt) .hd .li{display:none}
+#tsk{flex:1;display:flex;gap:3px;overflow:hidden}#tsk button{display:flex;align-items:center;gap:7px;padding:0 10px;min-width:38px;max-width:190px}#tsk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tsk svg{width:18px;flex:none}#tsk .fr{background:#1fa8ff26;box-shadow:inset 0 -2px #1fa8ff}#thm{width:34px}#thm svg{width:17px;margin:auto}#clk{padding:0 6px;font-variant-numeric:tabular-nums;font-size:13.5px}
+#dic{left:10px;top:48px;display:grid;gap:6px;width:92px}#dic button{display:grid;justify-items:center;gap:4px;border:0;background:none;color:#fff;font:500 12.5px/1.25 Inter,sans-serif;padding:7px 2px;border-radius:6px;cursor:pointer;text-shadow:0 1px 4px #000,0 0 2px #000}.lw #dic button{color:#101c28;text-shadow:0 0 3px #fff,0 0 7px #fff,0 0 12px #fff}#dic button:hover{background:#1fa8ff33}#dic svg{width:42px}
+#dsk{inset:34px 0 0;pointer-events:none}#dsk>*{pointer-events:auto}
+#mnu{position:absolute;left:6px;top:38px;z-index:9001;width:min(300px,calc(100% - 12px));background:var(--bg);border:1px solid var(--li);border-radius:7px;padding:10px;box-shadow:0 18px 50px #0009}#mnu input,.sd input{width:100%;height:40px;border-radius:5px;border:1px solid var(--li);background:var(--co);color:var(--tx);font:15px Inter,sans-serif;padding:0 12px}#mls{display:grid;margin-block:8px}#mls button,#mof{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;border:0;background:none;color:var(--tx);font:500 15px Inter,sans-serif;border-radius:5px;padding:0 8px;cursor:pointer;text-align:left}#mls button:hover,#mof:hover{background:var(--ra)}#mls svg{width:26px}#mof{border-top:1px solid var(--li);border-radius:0;color:var(--so)}
+#ctx{position:absolute;z-index:9002;width:230px;background:var(--bg);border:1px solid var(--li);border-radius:7px;padding:6px;box-shadow:0 18px 50px #0009}#ctx button{display:block;width:100%;min-height:38px;border:0;background:none;color:var(--tx);font:500 14.5px Inter,sans-serif;text-align:left;padding:0 10px;border-radius:5px;cursor:pointer}#ctx button:hover{background:var(--ra)}
+.cm{padding:22px 26px;display:grid;align-content:start;gap:14px}.cm .cq{font:650 24px/1.25 Saira,sans-serif}.pc .cm p{margin:0}.cm form{display:flex;gap:10px}.cm input{flex:1;min-width:0;height:46px;border-radius:6px;border:1px solid var(--li);background:var(--co);color:var(--tx);font:600 16px "JetBrains Mono",monospace;padding:0 14px}.cm .pb{min-height:46px}.cm .ca{padding:12px 14px;border-radius:6px;background:var(--pn);min-height:48px}#start .pc .cm .ca.ok{background:#0c2a1c;color:#d8fbe8}#start .pc .cm .ca.no{background:#4a101b;color:#ffe3e6}.cd{display:flex;gap:5px}.cd i{flex:1;height:7px;border-radius:4px;background:var(--ra)}.cd .y{background:var(--gd)}.cd .n{background:#c58bff}.cl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:var(--so);font-size:14px}
+.wi{position:absolute;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--li);border-top:2px solid var(--li);box-shadow:0 18px 50px #0008;min-width:250px;border-radius:3px 3px 0 0}.wi[hidden]{display:none}.wi.fr{border-top-color:#1fa8ff}.wi.max{left:0!important;top:0!important;width:100%!important;height:100%!important}
+.wt{flex:none;height:34px;display:grid;grid-template-columns:110px 1fr 110px;align-items:center;cursor:grab;touch-action:none}.wt:active{cursor:grabbing}.wt b{text-align:center;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wi-i{padding-left:9px}.wi-i svg{width:20px}.wb{display:flex;justify-content:flex-end}.wb button{width:34px;height:32px;border:0;background:none;color:var(--tx);cursor:pointer;padding:9px}.wb button:hover{background:var(--ra)}.wb button:last-child:hover{background:#c0392b;color:#fff}.wb path{fill:none;stroke:currentColor;stroke-width:1.5}
+.wc{flex:1;min-height:0;overflow:auto;user-select:text;-webkit-user-select:text}.wc h4{font:650 21px/1.2 Saira,sans-serif;font-stretch:115%}.wc p{margin-top:10px;line-height:1.55}.wc code{background:var(--ra);padding:2px 6px;border-radius:4px;color:var(--tx)}.wc button:not(.pb){color:var(--tx)}.pb,.lb button,.sg button,.bk{min-height:38px;padding:0 16px;border-radius:5px;border:1px solid var(--li);background:var(--ra);font:600 14.5px Inter,sans-serif;cursor:pointer}.pc .pb{background:var(--ac);border-color:var(--ac);color:var(--on)}.pb:hover,.lb button:hover,.bk:hover{filter:brightness(1.12)}.so{font-size:13.5px}
+.te{background:var(--co);font:500 13.5px/1.55 "JetBrains Mono",monospace;padding:12px 14px;cursor:text}.pr{white-space:pre}.to{white-space:pre-wrap;overflow-wrap:anywhere}.te .g{color:var(--gd)}.te .k{color:var(--lk)}.te .r{color:var(--bd)}.te i{font-style:normal;color:var(--so)}.te label{display:flex;gap:8px;font-weight:700}.te input{flex:1;border:0;background:none;outline:0;color:var(--tx);font:inherit;font-weight:500;padding:0;caret-color:var(--lk)}
+.ff{display:flex;gap:22px;align-items:center;margin:6px 0}.ff img{height:148px;width:auto;border-radius:8px}.lt .ff img{background:#0b111b;padding:8px}
+.ac{display:flex;overflow:hidden}.sd{width:236px;flex:none;overflow-y:auto;background:var(--pn);border-right:1px solid var(--li);padding:10px 8px}.sd button{display:flex;gap:9px;width:100%;min-height:34px;align-items:center;border:0;background:none;font:500 13.5px/1.25 Inter,sans-serif;text-align:left;border-radius:4px;padding:4px 9px;cursor:pointer}.sd button b{width:22px;flex:none;color:var(--so)}.sd button .tn{width:auto;color:inherit;font-weight:500}.sd button:hover{background:var(--ra)}.sd .on{background:var(--ra);box-shadow:inset 3px 0 #1fa8ff}.sd input{margin-bottom:8px}.mn{flex:1;overflow-y:auto;padding:22px 24px}.mn .pb{margin-top:18px}.mn ol{padding-left:20px;margin-top:12px;display:grid;gap:6px;color:var(--tx)}
+.hd{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.hd>div{flex:1;min-width:170px}.hd img{height:84px;width:auto}.hd .pb{margin:0}.hd p{margin-top:6px}.mn>dl:not(.fa){display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 8px;border-block:1px solid var(--li);padding-block:14px}.mn dt{font:650 25px/1.1 Saira,sans-serif}.mn dd{color:var(--so);font-size:13.5px}
+.tk{margin-top:18px;padding:13px 16px;border-left:3px solid #c58bff;background:var(--pn);display:grid;gap:4px}.lt .tk{border-color:#7440c0}#ok{padding:11px 14px;background:var(--pn);border-radius:5px}#start .pc #ok.ok{background:#0c2a1c;color:#d8fbe8}
+.la{padding:16px 18px}.lsay{margin:0 0 14px}.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:18px 16px}.lc{display:grid;grid-template-columns:1fr auto;gap:7px 8px;align-content:start;align-items:center;font-size:14px;line-height:1.3}.lc .lp,.lc .lb{grid-column:1/-1}.lc.on .lp{outline:3px solid #ff4d5a}.st{font-size:13px;color:var(--so);display:flex;align-items:center;gap:6px}.st::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--so)}#start .pc .st.on{color:var(--gd)}.st.on::before{background:var(--gd);border-color:var(--gd)}.lb{display:flex;gap:7px}.lc .lb button{flex:1;padding:0 6px;min-height:36px;font-size:14px}.pc .la .pb{background:#ff4d5a;border-color:#ff4d5a;color:#000}
+.ld{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:16px}.ld .lb{margin-top:16px}.ld .st{font-size:15px}.fa{display:grid;grid-template-columns:96px 1fr;gap:7px 12px;margin-top:16px;font-size:14px}.fa dt{color:var(--so)!important;font:500 14px/1.5 Inter,sans-serif!important}.fa dd{color:var(--tx)!important;font-size:14px!important}
+.lo{padding:20px 22px}.lo h4+div{margin:12px 0 24px}.sg{display:inline-flex}.sg button{border-radius:5px 0 0 5px}.sg button+button{border-radius:0 5px 5px 0;border-left:0}.pc .sg [aria-pressed=true]{background:var(--ac);color:var(--on)}.wg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}.wg button{border:0;background:none;padding:0;font:500 13px Inter,sans-serif;cursor:pointer;text-align:left}.wg img{border-radius:5px;aspect-ratio:16/9;object-fit:cover;width:100%;margin-bottom:5px}.wg [aria-pressed=true] img{outline:3px solid var(--ac);outline-offset:2px}
+.pc:fullscreen{width:100vw;min-width:0;height:100vh;border-radius:0;padding:0;display:flex;flex-direction:column;box-shadow:none}.pc:fullscreen #scr{flex:1;aspect-ratio:auto;border-radius:0}.pc:fullscreen .ft{padding-inline:12px}
+@media(max-width:760px){.pc{padding:7px 7px 0;min-width:0;width:100%}#scr{aspect-ratio:auto;height:min(76vh,620px)}.wi{left:0!important;top:0!important;width:100%!important;height:100%!important;min-width:0}.wb button:nth-child(2){display:none}#dic{grid-template-columns:repeat(3,1fr);width:auto;right:10px;gap:14px 6px}#dic svg{width:54px}#tsk span{display:none}.sd{width:128px}.sd button b{display:none}.mn{padding:16px}.mn>dl:not(.fa){grid-template-columns:1fr 1fr}.ld{grid-template-columns:1fr}.lg{grid-template-columns:1fr 1fr}.lc{grid-template-columns:minmax(0,1fr)}.ff{align-items:flex-start;flex-direction:column}.ff img{height:96px}.wt{grid-template-columns:40px 1fr 76px}.te input{font-size:16px}#bcv{height:50%}}
+</style>
+<section id="start"><div class="wrap">
+  <div class="sh"><h2>Switch it on</h2><p>A small model of PenTrix, right in your browser. Type in the terminal, train commands, start a lab, change the wallpaper. Nothing you do here can break anything.</p></div>
+  <div class="pc" id="pc"><div id="scr">
+    <div id="wal"></div><div id="dic"></div><div id="dsk"></div>
+    <div id="pan"><button type="button" id="mbt" aria-label="Menu" aria-expanded="false"><img class="dk" src="img/eagle-dark.svg" alt=""><img class="li" src="img/eagle-light.svg" alt=""></button><div id="tsk"></div><button type="button" id="thm" aria-label="Light theme" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="#1fa8ff"/></svg></button><span id="clk"></span></div>
+    <div id="ctx" hidden></div>
+    <div id="mnu" hidden><input type="search" id="msr" placeholder="Search a program" aria-label="Search a program"><div id="mls"></div><button type="button" id="mof">Switch off</button></div>
+    <canvas id="bcv" width="560" height="560" aria-hidden="true"></canvas>
+    <div id="ov"><button type="button" id="pon" aria-label="Switch PenTrix on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6.6 6.8a8 8 0 1 0 10.8 0"/></svg></button>Press the button</div>
+  </div><div class="ft"><button type="button" id="pwr" aria-label="Switch PenTrix on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6.6 6.8a8 8 0 1 0 10.8 0"/></svg></button><span id="pst" role="status"></span><button type="button" id="ful" hidden>Use the full screen</button></div></div>
+</div></section>
+
+<main id="daylight">
+<style>
+#daylight{color-scheme:light;background:#fff;color:var(--ink)}#daylight p{color:var(--grey)}
+#exam{padding-block:clamp(76px,10vw,150px)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:start}
+.q{margin-top:28px;border:2px solid var(--ink);border-radius:12px;padding:clamp(18px,2.4vw,34px)}
+.q h3{line-height:1.3;font-stretch:112%}#rwx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,26px);margin:26px 0}
+#rwx fieldset{border:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#rwx legend{font-weight:600;font-size:15px;padding:0 0 8px}
+#rwx button{height:56px;border-radius:7px;border:2px solid #b9c6d3;background:#fff;color:#5a6a79;font:700 22px "JetBrains Mono",monospace;cursor:pointer;transition:background .15s,color .15s,border-color .15s}#rwx button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+#chm{font:600 clamp(21px,2.5vw,34px)/1.3 "JetBrains Mono",monospace;color:var(--ink)}#chm b{color:var(--deep)}#exam #ans{margin-top:14px;min-height:54px;font-weight:500;color:var(--ink)}
+.bars{display:grid;gap:14px;margin-top:28px;list-style:none;padding:0}.bars li{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:2px 12px;align-items:end;font-weight:500}.bars li b{font:650 22px/1 Saira,sans-serif;text-align:right}.bars i{grid-column:1/-1;height:12px;border-radius:0 4px 4px 0;background:var(--blue);transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}.wait .bars i{transform:scaleX(0)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){#rwx{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style>
+<section id="exam" class="wrap">
+  <div class="two">
+    <div><h2>Can you open the right doors?</h2><p style="margin-top:14px">One question about file rights, the kind you get in the exams. Press the letters: r is read, w is write, x is run.</p>
+      <div class="q"><h3>You may read, write and run the file. Your group may read and run it. Nobody else may do anything.</h3><div id="rwx"></div><div id="chm"></div><p id="ans" role="status">Read counts 4, write counts 2, run counts 1. Add them up for each group.</p></div></div>
+    <div><h2>40 questions close every chapter</h2><p style="margin-top:14px">That makes 960 questions in the test build. Every wrong answer gets its reason and a way back to the lesson. This is the mix we planned for one exam.</p><ul class="bars" id="types"></ul></div>
+  </div>
+</section>
+
+<style>
+#tools{background:var(--ink);color:var(--snow);color-scheme:dark;padding-block:clamp(76px,10vw,150px)}#daylight #tools p{color:var(--soft)}
+#tools .two{align-items:center}#tools ol{padding-left:22px;margin-top:22px;display:grid;gap:10px;color:#dbe6f1}#tools li::marker{color:var(--blue);font-weight:700}
+#tools pre{border:1px solid var(--line);border-radius:10px;background:#070b11;padding:20px 22px;font-size:clamp(13px,1.05vw,15.5px);line-height:1.65;overflow-x:auto;color:#e6edf5}#tools pre b{color:var(--good)}#tools pre i{font-style:normal;color:#5cc3ff;font-weight:700}
+#grp{margin-top:clamp(40px,5vw,76px);border-top:1px solid var(--line)}#grp div{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:4px 24px;padding:17px 0;border-bottom:1px solid var(--line)}#grp h3{font-size:18px;line-height:1.5;font-stretch:110%}#grp span{font-family:"JetBrains Mono",monospace;font-size:15.5px;line-height:1.8;color:#c5d3e1}
+@media(max-width:700px){#grp div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="tools"><div class="wrap">
+  <div class="two"><div><h2>Permission comes first</h2><p style="margin-top:14px">Security tools can do damage. PenTrix asks the important questions before the first scan.</p><ol><li>Where is the written permission?</li><li>What may you test?</li><li>What must you leave alone?</li><li>Which checklist fits this test?</li></ol></div>
+<pre tabindex="0" aria-label="Real output of ptx-hunt new test"><b>user@pentrix</b>  <i>~</i>
+<i>$</i> ptx-hunt new test
+Made /home/user/hunts/test. Only you can open it.
+
+  cd /home/user/hunts/test
+  ptx-scope set permission https://example.com/rules
+  ptx-scope add shop.example
+  ptx-scope forbid pay.shop.example
+  ptx-hunt guide</pre></div>
+  <div id="grp"></div>
+</div></section>
+
+<style>
+#builds{padding-block:clamp(76px,10vw,150px)}#blist{margin-top:clamp(28px,4vw,54px);display:grid;gap:26px;list-style:none;padding:0}
+#blist li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 24px;align-items:center}#blist h3{font-stretch:112%}#blist .b{height:54px;border-radius:0 7px 7px 0;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-right:16px;font:650 21px Saira,sans-serif;width:calc(var(--w)*1%);clip-path:inset(0);transition:clip-path 1.2s cubic-bezier(.2,.7,.2,1)}#blist.wait .b{clip-path:inset(0 100% 0 0)}#blist li.new .b{background:var(--blue);color:#000}#blist p{grid-column:2}
+@media(max-width:600px){#blist li{grid-template-columns:minmax(0,1fr)}#blist p{grid-column:1}}
+#developer{position:relative;overflow:clip;color:var(--snow);color-scheme:dark;background:radial-gradient(46vw 46vw at 76% 50%,#0f2b47,#050a1200 70%),radial-gradient(30vw 30vw at 88% 74%,#3a0f1c80,#050a1200 70%),var(--night)}#developer .two{align-items:center;min-height:min(100vh,980px)}#developer .tx{padding-block:clamp(76px,9vw,130px);display:grid;gap:16px;align-content:center}#daylight #developer .tx p{font-size:18px;color:#cbd8e5}#daylight #developer .wh{font:600 17px/1.5 "JetBrains Mono",monospace;color:#f5f7fb}.wh b{color:#3fe08f}.wh i{font-style:normal;color:#5cc3ff}.wh u{display:inline-block;width:.6em;height:1.1em;margin-left:3px;vertical-align:-.18em;background:#5cc3ff;animation:cur 1.05s steps(1) infinite}@keyframes cur{50%{opacity:0}}
+#nam{min-height:1.08em}#nam .w{display:inline-block;white-space:nowrap}#nam .w>span{display:inline-block;text-align:center;color:#5cc3ff}#nam .w>.ok{color:inherit;animation:lit .55s}@keyframes lit{0%{color:#fff;text-shadow:0 0 26px #00a8ff}100%{text-shadow:0 0 26px #00a8ff00}}
+#developer .links{display:grid;margin-top:10px}#developer .links a{position:relative;display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid #24384f;text-decoration:none;font-weight:600;color:var(--snow);overflow-wrap:anywhere;transition:padding .35s var(--e)}#developer .links a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--blue),var(--red));transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--e)}#developer .links a:hover,#developer .links a:focus-visible{padding-left:12px}#developer .links a:hover::after,#developer .links a:focus-visible::after{transform:scaleX(1)}#developer .links a span{font-weight:400;color:#b3c1d0}
+#big{position:relative;width:min(100%,620px,76vh);aspect-ratio:1;justify-self:center;perspective:1100px;cursor:pointer}#tilt{position:absolute;inset:0;transform-style:preserve-3d}#tilt>*{position:absolute}#tilt canvas{inset:0;width:100%;height:100%;pointer-events:none}#ob{transform:translateZ(-30px)}#of{transform:translateZ(46px)}#tilt img,#shine{left:19%;top:19.3%;width:62%;height:61.4%}#tilt img{filter:drop-shadow(0 18px 40px #000a);transition:clip-path 1.25s cubic-bezier(.16,.8,.3,1),transform 1.25s cubic-bezier(.16,.8,.3,1);clip-path:circle(76%)}
+#shine{-webkit-mask:url(img/eagle-dark.svg) 50% 50%/100% 100% no-repeat;mask:url(img/eagle-dark.svg) 50% 50%/100% 100% no-repeat;background:linear-gradient(112deg,#fff0 42%,#7fd4ffd9 50%,#fff0 58%) no-repeat 180% 0/260% 100%;mix-blend-mode:screen;animation:shine 6.5s 2.6s infinite}@keyframes shine{0%{background-position:180% 0}26%,100%{background-position:-90% 0}}
+#developer.hide #tilt img{clip-path:circle(0%);transform:scale(.82)}#developer.hide #shine{animation:none}#developer .tx>*{transition:opacity .8s,transform .8s var(--e)}#developer.hide .tx>:not(.wh){opacity:0}#developer.hide .tx>:nth-child(n+3){transform:translateY(20px)}#developer .tx>:nth-child(3){transition-delay:.75s}#developer .tx>:nth-child(4){transition-delay:.95s}#developer .tx>:nth-child(5){transition-delay:1.15s}
+.flat #tilt canvas,.flat #shine{display:none}.flat .wh u{animation:none}
+@media(max-width:900px){#developer .two{min-height:0;padding-top:70px}#big{order:-1;width:min(88vw,420px)}#developer .tx{padding-top:0}}
+</style>
+<section id="builds" class="wrap"><h2>Six test builds so far</h2><p style="margin-top:14px">All six start in VMware. There is no public download yet.</p><ol id="blist"></ol>
+<div id="state"><div><h3>Works today</h3><ul><li>Starts from the ISO in VMware</li><li>The Linux Academy with all 24 chapters and exams</li><li>Command Mastery: 119 commands, 559 challenges</li><li>Dark and light theme, 14 wallpapers</li><li>Security tools with plain explanations</li><li>Ferrite, PdfCraft, WordCraft and rustyfiles</li></ul></div><div><h3>Being built now</h3><ul><li>Ten practice targets on your own computer</li><li>A faster start: slow work is done while the ISO is made</li><li>The start screen where the eagle draws itself</li></ul></div><div><h3>Planned</h3><ul><li>The Pentest Academy with 20 chapters</li><li>The Lab Center with pictures</li><li>Your work stays after a restart</li><li>An installer for your own disk</li><li>PenTrix updates</li></ul></div></div></section>
+
+<style>
+#state{margin-top:clamp(48px,6vw,90px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,56px)}#state>div{border-top:6px solid var(--ink);padding-top:18px}#state>div:nth-child(2){border-color:var(--blue)}#state>div:nth-child(3){border-color:#c6d2de}#state ul{list-style:none;padding:0;margin-top:12px}#state li{padding:9px 0;border-bottom:1px solid var(--rule);color:#33424f}
+@media(max-width:820px){#state{grid-template-columns:minmax(0,1fr)}}
+#faq{padding-block:clamp(40px,5vw,80px) clamp(76px,10vw,150px)}#faq .fq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(24px,5vw,90px);align-items:start}#faq details{border-bottom:1px solid var(--rule)}#faq details:first-child{border-top:1px solid var(--rule)}#faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-weight:600;font-size:18.5px}#faq summary::-webkit-details-marker{display:none}#faq summary::after{content:"";flex:none;width:13px;height:13px;margin-top:5px;border:solid var(--deep);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .25s}#faq details[open] summary::after{transform:rotate(225deg) translate(-4px,-4px)}#faq details p{padding-bottom:22px;max-width:64ch}
+@media(max-width:820px){#faq .fq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="faq" class="wrap"><div class="fq"><h2>Good questions</h2><div>
+<details><summary>Can I download it?</summary><p>Not yet. PenTrix is still in testing. The first public release will be announced on GitHub, so follow the project there.</p></details>
+<details><summary>I have never used Linux. Is this for me?</summary><p>Yes. The Academy begins with the very first command and explains every word before it uses it. Try the first lesson in the model above: switch it on and open PenTrix Academy.</p></details>
+<details><summary>Is hacking legal?</summary><p>Testing your own computer and labs that were made for it is fine. Testing systems of other people is only allowed when they gave you permission, best in writing. That is why PenTrix asks for the permission first and stops a tool when the target is not in your scope.</p></details>
+<details><summary>Is it another Kali?</summary><p>No. PenTrix stands on Debian 13, the stable version, and mixes in no packages from Kali. Its main idea is learning: two academies, a real terminal next to every lesson, and targets you may break.</p></details>
+<details><summary>What computer do I need?</summary><p>A normal 64-bit PC. All tests so far ran in VMware with 2 processor cores and 4 GB of memory. On real computers it is not tested yet.</p></details>
+<details><summary>Does it keep my files?</summary><p>Not by itself today. PenTrix runs from the ISO, so after a restart everything is new. You can save your Academy progress to a file on another disk. An installer is planned.</p></details>
+<details><summary>What does it cost?</summary><p>Nothing. The programs of PenTrix are free software under the GNU GPL, and the lessons are shared under CC BY 4.0. The eagle and the name belong to MIHx01.</p></details>
+</div></div></section>
+<section id="developer"><div class="wrap two"><div class="tx"><p class="wh" aria-hidden="true"><b>user@pentrix</b> <i>~</i> $ <span id="who">whoami</span><u></u></p><h2 id="nam">Muhammad Izaz Haider</h2><p>The founder and developer of The PenTrix OS, also known as MIHx01. He works on penetration testing, bug bounty hunting and security research.</p><p>He builds PenTrix because learning Linux and learning security often happen in two different places. Here they are one.</p><div class="links"><a href="https://github.com/mizazhaider-ceh">GitHub<span>mizazhaider-ceh</span></a><a href="https://www.mizazhaider-ceh.dev/">Website<span>mizazhaider-ceh.dev</span></a><a href="https://github.com/mizazhaider-ceh/The-PenTrix-OS/issues">Report a problem<span>GitHub issues</span></a></div></div><div id="big"><div id="tilt"><canvas id="ob" aria-hidden="true"></canvas><img src="img/eagle-dark.svg" alt="The PenTrix eagle"><i id="shine" aria-hidden="true"></i><canvas id="of" aria-hidden="true"></canvas></div></div></div></section>
+</main>
+
+<style>
+/* "What if" stays where it is. Only the end of the question changes, and beside it the setup moves from one computer to every computer */
+#why{background:radial-gradient(120vw 60vh at 74% 0,#0d2338,#050a1200) no-repeat,var(--night);color:var(--snow)}
+#why .yq{display:block;font-size:clamp(50px,7.4vw,124px);line-height:1;margin-bottom:.14em}#why h3{font-size:clamp(25px,2.9vw,46px);line-height:1.12}#why .yb p{margin-top:clamp(14px,2.2vh,22px);font-size:clamp(17px,1.35vw,20px);color:#d3dfeb;max-width:44ch}
+#wi{display:none;font-family:Saira,sans-serif;font-stretch:125%;font-weight:650;letter-spacing:-.012em}
+#why:not(.live){padding:clamp(80px,12vh,140px) var(--gut)}#why:not(.live) #wc{display:none}#why:not(.live) .yb{max-width:900px;margin:0 auto 72px}#why:not(.live) .yq{font-size:clamp(34px,3.6vw,54px)}
+#why.live{height:640vh}#why.live #wz{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.live #wc{position:absolute;right:0;top:64px;width:57vw;height:calc(100% - 64px)}
+.live .yb,.live #wi{position:absolute;left:var(--gut);width:min(40vw,640px);top:27vh}.live #wi{display:block;opacity:0;width:auto;pointer-events:none}.live .yb{opacity:0}.live .yb:first-child{opacity:1}.live .yb .yq{visibility:hidden}.live .yb.big{top:32vh}.live .yb h2,#why.live .yb.big h3{font-size:clamp(36px,4.4vw,72px)}
+#solve{background:var(--night);color:var(--snow);padding-block:clamp(84px,7vw,110px) clamp(90px,12vw,170px)}#solve h2{max-width:20ch}#solve dl{margin-top:clamp(30px,4vw,56px)}#solve dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(14px,5vw,90px);padding:clamp(24px,3vw,40px) 0;border-top:1px solid var(--line);align-items:start}#solve dt{font-size:clamp(17px,1.35vw,20px);color:#9fb0c2;max-width:36ch}#solve dd{margin:0;font:600 clamp(20px,1.9vw,29px)/1.32 Saira,sans-serif;font-stretch:112%;max-width:34ch}#solve dd small{display:block;margin-top:10px;font:400 clamp(16px,1.2vw,18px)/1.6 Inter,sans-serif;color:#cbd8e5;max-width:54ch}#solve .btn{margin-top:26px}
+@media(max-width:860px){.live #wc{left:0;width:100%;top:60px;height:44vh}.live .yb,.live #wi,.live .yb.big{top:calc(44vh + 74px);width:calc(100% - 2*var(--gut))}.live .yb p{margin-top:12px;font-size:16.5px}#why .yq{font-size:clamp(42px,13vw,66px)}#solve dl>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="why"><div id="wz">
+  <div class="yb big"><h2>Why I built PenTrix</h2><p>I was sitting at my Windows computer, working in WSL. I was setting up my own framework for bug hunting and pentesting, and making it better piece by piece.</p></div>
+  <div class="yb"><h3><span class="yq">What if</span> I move to another computer?</h3><p>How do I get my WSL and everything in it over there, already set up? I knew some ways. None of them was convenient.</p></div>
+  <div class="yb"><h3><span class="yq">What if</span> I build it myself?</h3><p>I study cybersecurity, and the question “what if” has always taught me a lot. So I researched, decided on the architecture, questioned my decisions, and only then I started.</p></div>
+  <div class="yb"><h3><span class="yq">What if</span> everything is already there?</h3><p>I did not write my own kernel. Debian stable is well known, so it carries the system. On top of it there is always something I can start with immediately.</p></div>
+  <div class="yb big"><h3>It began with “what if”</h3><p>It was an experimental idea. Now it is something I really want to make better and better. Not in competition with anyone. Something reliable, and that is all. ❤️</p></div>
+  <div id="wi" class="yq" aria-hidden="true">What if</div>
+  <canvas id="wc" aria-hidden="true"></canvas>
+</div></section>
+<section id="solve"><div class="wrap"><h2>The problem I had, and what PenTrix does about it</h2><dl>
+<div><dt>A new computer meant setting everything up again.</dt><dd>One ISO that starts with everything in its place<small>The desktop, the terminal, the tools and the lessons are there from the first minute.</small></dd></div>
+<div><dt>Reading about Linux is one place. Practising it is another.</dt><dd>A complete Linux Academy inside the system<small>24 chapters in many small sections. 559 challenges, 119 commands to master, and an exam at the end of every chapter.</small></dd></div>
+<div><dt>Linux and pentesting are often learned apart, but you need both.</dt><dd>Both together, and bug hunting too<small>The security tools and the guided steps for a bug hunt are in the test build. The Pentest Academy is the next big plan.</small></dd></div>
+</dl><a class="btn ghost" href="why/">Read the whole story</a></div></section>
+
+<style>
+/* One stage for four teachers. What they taught turns around them, and at the end their light draws the eagle */
+#thanks{background:var(--night);color:var(--snow)}
+#thanks .ti{text-align:center}#thanks .ti p{margin:16px auto 0;font-size:clamp(17px,1.4vw,21px);color:#cbd8e5;max-width:46ch}
+#tp{list-style:none;padding:0}
+.ph{position:relative;display:block;width:var(--d);height:var(--d);padding:0;border:0;background:none;border-radius:50%;cursor:pointer}.ph img{position:absolute;inset:5%;width:90%;height:90%;border-radius:50%;object-fit:cover;background:#101c2c}.ph svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible;pointer-events:none}.ph circle{fill:none;stroke:var(--c);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1 1.1}
+.tw h3{font-size:clamp(23px,2vw,32px)}.tw .su{margin-top:6px;color:var(--c);font-weight:600;font-size:clamp(15px,1.1vw,17px);line-height:1.45;max-width:46ch}.tw .say{margin-top:clamp(16px,2.6vh,28px);font:560 clamp(27px,3.3vw,54px)/1.14 Saira,sans-serif;font-stretch:112%;letter-spacing:-.012em;color:#fff;max-width:17ch;text-wrap:balance}.tw p{margin-top:clamp(12px,2vh,20px);font-size:clamp(17px,1.3vw,20px);color:#cbd8e5;max-width:40ch}.tw a{display:inline-block;margin-top:8px;padding:10px 0;color:#fff;font-weight:600;text-underline-offset:4px}
+#fin{text-align:center}#fin h2{font-size:clamp(30px,4.6vw,72px)}#fin p{margin:14px auto 0;font-size:clamp(17px,1.4vw,21px);color:#cbd8e5}#ts,#tk{display:none}
+/* without movement: everybody at once */
+#thanks:not(.live){--d:clamp(150px,16vw,230px);padding:clamp(80px,12vh,140px) var(--gut)}#thanks:not(.live) #tp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:64px clamp(28px,5vw,80px);max-width:1320px;margin:64px auto}#thanks:not(.live) .say{font-size:clamp(24px,2vw,32px)}#thanks:not(.live) .tw{margin-top:20px}#thanks:not(.live) .ph{cursor:default}
+#thanks.live{height:690vh}#thanks.live #tz{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.live #tb{position:absolute;inset:0}.live #tb i{position:absolute;inset:0;opacity:0}
+.live #ts{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.live #tk{display:block;position:absolute;left:50%;top:0;pointer-events:none;opacity:0}.live #tk canvas,.live #tk img{position:absolute}.live #tk canvas{inset:0;width:100%;height:100%}.live #tk img{left:12.738%;top:13.333%;width:74.4%;height:73.69%;opacity:0}
+.live .ti{position:absolute;left:var(--gut);right:var(--gut);top:clamp(96px,17vh,180px)}
+.live .ph{position:absolute;left:0;top:0;will-change:transform;z-index:2}.live .tw{position:absolute;left:52vw;right:var(--gut);top:0;height:calc(100% - 96px);display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none}.live .tw.on{pointer-events:auto}
+.live #fin{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(34px,7vh,80px);opacity:0}
+@media(max-width:860px){.live .tw{left:var(--gut);right:var(--gut);top:51%;height:auto;bottom:84px;align-items:center;text-align:center;justify-content:flex-start}.live .tw p{margin-top:12px}.live .tw .say{font-size:clamp(24px,7.2vw,34px);margin-top:14px;max-width:20ch}.live .tw .su{margin-top:4px;font-size:15px;max-width:36ch}.live #fin{bottom:clamp(40px,9vh,90px)}}
+@media(max-width:860px) and (max-height:700px){.live .tw>p:not(.su):not(.say){display:none}}
+</style>
+<section id="thanks"><div id="tz">
+  <div id="tb" aria-hidden="true"><i style="background:radial-gradient(70vmax 62vmax at 30% 44%,#00a8ff2e,#00a8ff00)"></i><i style="background:radial-gradient(70vmax 62vmax at 30% 44%,#c58bff2e,#c58bff00)"></i><i style="background:radial-gradient(70vmax 62vmax at 30% 44%,#ff4d5a2e,#ff4d5a00)"></i><i style="background:radial-gradient(70vmax 62vmax at 30% 44%,#5cc3ff2e,#5cc3ff00)"></i><i style="background:radial-gradient(60vmax 50vmax at 50% 38%,#1c8fe047,#1c8fe000)"></i></div>
+  <canvas id="ts" aria-hidden="true"></canvas>
+  <div class="ti"><h2>The people who taught me</h2><p>Nobody builds a system alone. Each of them gave me a part, and together the parts became PenTrix.</p></div>
+  <div id="tk" aria-hidden="true"><canvas width="420" height="420"></canvas><img src="img/eagle-dark.svg" alt=""></div>
+  <ol id="tp">
+<li style="--c:#00a8ff"><button type="button" class="ph" aria-label="Go to Sir Nouman Bashir"><img src="people/nouman.webp" width="400" height="400" loading="lazy" alt="Portrait of Sir Nouman Bashir"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.4" pathLength="1"/></svg></button><div class="tw"><h3>Sir Nouman Bashir</h3><p class="su">The C language and computer fundamentals</p><p class="say">He lit the spark in me to build something of my own.</p><p>He gave me a really good base.</p></div></li>
+<li style="--c:#c58bff"><button type="button" class="ph" aria-label="Go to Miss Aimen"><img src="people/aimen.svg" width="400" height="400" loading="lazy" alt="A drawn sticker of a woman with a violet hijab, in place of a photo"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.4" pathLength="1"/></svg></button><div class="tw"><h3>Miss Aimen</h3><p class="su">C++, the fundamentals of computer science, and databases</p><p class="say">If I continue, I can do anything, in sha Allah.</p><p>She believed in me. Her words still carry me today.</p></div></li>
+<li style="--c:#ff4d5a"><button type="button" class="ph" aria-label="Go to Mr Koen Koreman"><img src="people/koen.webp" width="400" height="400" loading="lazy" alt="Portrait of Mr Koen Koreman"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.4" pathLength="1"/></svg></button><div class="tw"><h3>Mr Koen Koreman</h3><p class="su">Computer architecture, operating systems, Linux, web pentesting, mobile security, Windows forensics</p><p class="say">From how a computer works inside to how a website breaks.</p><p>One of the best lecturers at Howest. He taught me many things.</p></div></li>
+<li style="--c:#5cc3ff"><button type="button" class="ph" aria-label="Go to Mr Guy Van Eeckhout"><img src="people/guy.webp" width="400" height="400" loading="lazy" alt="Portrait of Mr Guy Van Eeckhout"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.4" pathLength="1"/></svg></button><div class="tw"><h3>Mr Guy Van Eeckhout</h3><p class="su">Linux for Ethical Hackers</p><p class="say">His lectures gave me the idea to build my own operating system.</p><p>That idea became PenTrix.</p><a href="https://www.linkedin.com/in/guyvaneeckhout/" rel="noopener">LinkedIn</a></div></li>
+  </ol>
+  <div id="fin"><h2>A huge and massive thank you</h2><p>To each of you. More names will follow.</p></div>
+</div></section>
+
+<style>
+#end{min-height:100vh;color:#07131f;background:radial-gradient(ellipse 44% 30% at 50% 68%,#ffffffb8,#ffffff00);display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(70px,11vh,120px) var(--gut) 0;overflow:hidden}
+#end .lg{height:min(46vh,72vw);width:auto}#end h2{margin-top:clamp(18px,3vh,34px)}#end p{margin-top:12px;color:#1d3144;font-size:18px}#end .row{justify-content:center;margin:24px 0 40px}#end .go{background:var(--deep);color:#fff}#end .go:hover{background:#00558f}#end .ghost{background:#ffffffd9;color:var(--ink);border-color:#53697e}
+footer{position:relative;margin-top:auto;width:100vw;background:#050a12;color:#b3c1d0;padding:clamp(40px,6vw,72px) var(--gut) 28px;font-size:15.5px;text-align:left}
+#end footer p{color:#b3c1d0;font-size:15.5px;margin:0}footer .fg{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,64px);max-width:1380px;margin-inline:auto}footer .fg img{width:190px;height:auto;margin-bottom:18px}footer h3{font:600 15.5px Inter,sans-serif;letter-spacing:0;color:#fff;margin-bottom:8px}footer ul{list-style:none;padding:0}footer li a{display:inline-block;padding:7px 0;text-decoration:none}footer li a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}footer .fb{max-width:1380px;margin:40px auto 0;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;font-size:14px}
+@media(max-width:820px){footer .fg{grid-template-columns:repeat(2,minmax(0,1fr))}footer .fg>div:first-child{grid-column:1/-1}}
+.flat #end{background:radial-gradient(ellipse 44% 30% at 50% 68%,#ffffffc4,#ffffff00),url(img/day.jpg) 50% 100%/cover}
+</style>
+<section id="end">
+  <img class="lg" src="img/logo-light.svg" alt="The PenTrix OS. Security, research, learning, engineering.">
+  <h2>Good morning, Linux</h2><p>PenTrix is still being built. Follow the work and be there for the first public release.</p>
+  <div class="row"><a class="btn go" href="https://github.com/mizazhaider-ceh/The-PenTrix-OS">Follow it on GitHub</a><button type="button" class="btn ghost" data-app="term">Switch it on again</button></div>
+  <footer><div class="fg"><div><img src="img/wide-dark.svg" width="190" height="42" alt="The PenTrix OS"><p>A Debian-based Linux to learn with, and to test security with permission. Still in the making.</p></div>
+    <div class="fn"><h3>Learn</h3><ul><li><a href="#lesson">Try a Linux lesson</a></li><li><a href="#chapters">Linux Academy</a></li><li><a href="#hack">Try a hack</a></li><li><a href="#labs">Labs</a></li><li><a href="#pentest">Pentest Academy</a></li></ul></div>
+    <div class="fn"><h3>Project</h3><ul><li><a href="why/">Why I built it</a></li><li><a href="#builds">Progress</a></li><li><a href="#faq">Questions</a></li><li><a href="#developer">The developer</a></li><li><a href="https://github.com/mizazhaider-ceh/The-PenTrix-OS">GitHub</a></li></ul></div>
+    <div class="fn"><h3>Rules and rights</h3><ul><li><a href="privacy/">Privacy</a></li><li><a href="rules/">Rules of use</a></li><li><a href="licences/">Licences and credits</a></li><li><a href="security/">Report a security problem</a></li><li><a href="accessibility/">Accessibility</a></li></ul></div></div>
+    <div class="fb"><span>Built by MIHx01, Muhammad Izaz Haider</span><span>An independent project based on Debian. Not made or approved by the Debian project.</span></div></footer>
+</section>
+
+<script src="lenis.min.js"></script>
+<script src="world.js"></script>
+<script src="site.js"></script>
+<script src="desk.js"></script>
+<script src="dev.js"></script>
+<script src="why.js"></script>
+<script src="teach.js"></script>
+</body>
+</html>

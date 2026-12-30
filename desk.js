@@ -34,10 +34,10 @@ const PIC = {
 };
 const pic = k => { const [c, bg, f] = PIC[k]; return `<svg class="lp" viewBox="0 0 320 208" aria-hidden="true"><rect width="320" height="208" fill="${bg}"/><rect width="320" height="26" fill="#0007"/>${many(3, i => `<circle cx="${14 + i * 13}" cy="13" r="4" fill="#fff5"/>`)}<rect x="60" y="7" width="200" height="12" rx="6" fill="#fff2"/>${f(c)}</svg>`; };
 const LABS = [
-  ['juice', 'OWASP Juice Shop', 'A modern web shop with a long list of mistakes to find', 'All levels', 1], ['dvwa', 'DVWA', 'The classic: one page for each kind of mistake', 'Beginner', 1], ['vampi', 'VAmPI', 'A small API without a website around it', 'Medium', 1], ['graph', 'Damn Vulnerable GraphQL App', 'What can go wrong when one address answers every question', 'Medium', 1],
+  ['juice', 'OWASP Juice Shop', 'A modern web shop with a long list of mistakes to find', 'All levels', 1], ['dvwa', 'DVWA', 'The classic: one page for each kind of mistake', 'Beginner', 1], ['vampi', 'VAmPI', 'A small API without a website around it', 'Medium', 1], ['graph', 'Damn Vulnerable GraphQL App', 'What can go wrong when one address answers every question', 'Medium', 0],
   ['goat', 'WebGoat', 'Guided lessons, step by step', 'Beginner', 0], ['muti', 'Mutillidae II', 'The whole OWASP Top 10 in one place', 'Beginner', 0], ['vuln', 'VulnerableApp', 'The same mistake in rising levels', 'Medium', 0], ['crapi', 'crAPI', 'A big, realistic API for car owners', 'Advanced', 0], ['secret', 'WrongSecrets', 'Passwords and keys in the wrong places', 'Medium', 0], ['wacko', 'WackoPicko', 'An older photo site, still good for practice', 'Medium', 0],
 ].map(([k, name, text, level, inside], i) => ({ k, name, text, level, inside, port: 4001 + i }));
-$('lgrid').innerHTML = LABS.map(l => `<li class="${l.inside ? 'big' : ''}">${pic(l.k)}<h3>${l.name}</h3><p>${l.text}</p><small>${l.level}</small></li>`).join('');
+$('lgrid').innerHTML = LABS.map((l, i) => `<li class="${i < 4 ? 'big' : ''}">${pic(l.k)}<h3>${l.name}</h3><p>${l.text}</p><small>${l.level}</small></li>`).join('');
 
 /* ---------- the computer ---------- */
 const pc = $('pc'), scr = $('scr'), W = {}; let state = 'off', top_ = 5, wall = small() ? 'w2' : 'w1', picked = false, light = false, running = null, lesson = false, timer = 0;
